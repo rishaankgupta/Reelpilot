@@ -88,6 +88,11 @@ async function doctor() {
 
 async function main() {
   const [cmd = "tick", ...args] = process.argv.slice(2);
+  // Before the secrets are added, scheduled runs should not fail (and email you) every hour.
+  if (cmd !== "doctor" && !(process.env.DATABASE_URL || process.env.POSTGRES_URL)) {
+    console.log("ReelPilot is not configured yet: add DATABASE_URL, APP_SECRET and BLOB_READ_WRITE_TOKEN as GitHub Actions secrets (see README, step 4). Skipping.");
+    return;
+  }
   const { closeDb } = await import("../src/lib/db");
   try {
     switch (cmd) {
