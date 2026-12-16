@@ -1,0 +1,96 @@
+name: ReelPilot
+
+# Everything runs here, on GitHub's free servers:
+#  - every hour: picks up new links and channel Shorts, posts when a posting time arrives
+#  - when you open an "Add a reel" issue: queues it right away (or posts it, if you chose "Right now")
+# The queue, stats and AI reports are saved in data/ and STATUS.md of this repository.
+on:
+  schedule:
+    - cron: "17 * * * *"
+  issues:
+    types: [opened, edited, reopened]
+  workflow_dispatch:
+    inputs:
+      task:
+        description: "run = normal run, doctor = check the setup"
+        type: choice
+        options: [run, doctor]
+        default: run
+
+permissions:
+  contents: write # save the queue/stats (data/, STATUS.md) and temporary upload files
+  issues: write # reply to and close your "Add a reel" issues
+  actions: write # keep this hourly schedule switched on (GitHub pauses idle schedules after 60 days)
+
+concurrency:
+  group: reelpilot
+  cancel-in-progress: false
+
+jobs:
+  reelpilot:
+    # Only you (and collaborators) can add reels. Issues from anyone else are ignored.
+    if: github.event_name != 'issues' || contains(fromJSON('["OWNER","MEMBER","COLLABORATOR"]'), github.event.issue.author_association)
+    runs-on: ubuntu-latest
+    timeout-minutes: 110
+    steps:
+      - uses: actions/checkout@v7
+
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 24
+
+      - name: Restore packages
+        id: modules
+        uses: actions/cache@v6
+        with:
+          path: node_modules
+          key: modules-${{ runner.os }}-${{ hashFiles('package-lock.json') }}
+
+      - name: Install packages
+        if: steps.modules.outputs.cache-hit != 'true'
+        run: npm ci --no-audit --no-fund
+
+      - name: Today
+        id: today
+        run: echo "date=$(date -u +%Y-%m-%d)" >> "$GITHUB_OUTPUT"
+
+      - name: Restore tools (yt-dlp, WARP, llama.cpp)
+        id: tools
+        uses: actions/cache/restore@v6
+        with:
+          path: .cache/bin
+          key: reelpilot-tools-${{ steps.today.outputs.date }}
+          restore-keys: reelpilot-tools-
+
+      - name: Restore built-in AI model
+        id: model
+        uses: actions/cache/restore@v6
+        with:
+          path: .cache/models
+          key: reelpilot-model-qwen3-4b-q4km-v1
+
+      - name: Run ReelPilot
+        run: npm start -- "$TASK"
+        env:
+          TASK: ${{ github.event.inputs.task || 'run' }}
+          INSTAGRAM_TOKEN: ${{ secrets.INSTAGRAM_TOKEN }}
+          GITHUB_TOKEN: ${{ github.token }}
+          # Optional (only if you add them as secrets; everything works without):
+          YTDLP_COOKIES: ${{ secrets.YTDLP_COOKIES }}
+          YOUTUBE_API_KEY: ${{ secrets.YOUTUBE_API_KEY }}
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          GROQ_API_KEY: ${{ secrets.GROQ_API_KEY }}
+
+      - name: Save tools
+        if: always() && steps.tools.outputs.cache-hit != 'true' && hashFiles('.cache/bin/.updated') != ''
+        uses: actions/cache/save@v6
+        with:
+          path: .cache/bin
+          key: reelpilot-tools-${{ steps.today.outputs.date }}
+
+      - name: Save built-in AI model
+        if: always() && steps.model.outputs.cache-hit != 'true' && hashFiles('.cache/models/.new') != ''
+        uses: actions/cache/save@v6
+        with:
+          path: .cache/models
+          key: reelpilot-model-qwen3-4b-q4km-v1
