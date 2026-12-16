@@ -1,0 +1,60 @@
+# ─────────────────────────────────────────────────────────────────────────────
+#  ReelPilot settings
+#  Edit this file right here on GitHub (pencil icon ✏️ at the top right), then
+#  click "Commit changes". The next run (within an hour) uses the new settings.
+# ─────────────────────────────────────────────────────────────────────────────
+
+# Your time zone, used for posting times.
+# Examples: Asia/Kolkata, Asia/Dubai, Europe/London, America/New_York
+timezone: Asia/Kolkata
+
+# How many reels to post per day (0 = stop posting).
+reels_per_day: 3
+
+# When to post:
+#   auto                          -> best hours, learned from your own results
+#   ["09:00", "13:00", "19:00"]   -> exactly these times
+post_times: auto
+
+# Minimum minutes between two posts.
+min_gap_minutes: 90
+
+# true = pause everything (nothing is downloaded or posted).
+paused: false
+
+# YouTube channels to take Shorts from. Use your own channel (or one you have
+# permission to repost). Example:
+#   youtube_channels: ["@yourchannel"]
+youtube_channels: []
+
+# For channels: post "most_viewed" or "newest" Shorts first.
+channel_order: most_viewed
+# false = only Shorts uploaded after the channel was added here.
+include_old_shorts: true
+
+# Branding added on top of every video. The video itself is never cut or trimmed.
+watermark:
+  text: ""                 # e.g. "@yourhandle"  (empty = no text)
+  position: bottom-left    # top-left, top-center, top-right, bottom-left, bottom-center, bottom-right
+  size: 44                 # text size
+  opacity: 0.9             # 0.2 - 1.0
+  background: true         # dark box behind the text
+  logo: ""                 # e.g. branding/logo.png (upload the image into the branding folder first)
+  logo_width: 140          # logo width in pixels (video is 1080 wide)
+
+# Videos that are not vertical: "blur" (blurred background), "pad" (black bars) or "crop".
+fit: blur
+
+captions:
+  ai: true                 # write captions with the built-in free AI (no key needed)
+  language: English        # e.g. English, Hindi, Hinglish
+  tone: friendly, energetic
+  niche: ""                # e.g. "home workouts" - helps the AI write better captions
+  call_to_action: "Follow for more!"
+  always_hashtags: []      # e.g. ["#yourbrand"]  (Instagram allows 5 hashtags in total)
+  hashtags: 5              # how many hashtags per caption, 0-5
+  emojis: true
+  extra_line: ""           # added to every caption, e.g. "Full videos on YouTube: {channel}"
+
+# Also show the reels in your profile grid (not only in the Reels tab).
+share_to_feed: true

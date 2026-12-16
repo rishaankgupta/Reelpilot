@@ -1,0 +1,22 @@
+name: Add a reel
+description: Paste a link (YouTube Shorts, Instagram Reel, TikTok...). ReelPilot posts it to your Instagram.
+title: "Reel"
+body:
+  - type: textarea
+    id: links
+    attributes:
+      label: Link(s)
+      description: One link per line. You can also drag a video file into this box.
+      placeholder: https://www.youtube.com/shorts/...
+    validations:
+      required: true
+  - type: dropdown
+    id: when
+    attributes:
+      label: When
+      options:
+        - Next free time slot
+        - Right now
+      default: 0
+    validations:
+      required: true
