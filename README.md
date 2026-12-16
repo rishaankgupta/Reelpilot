@@ -131,3 +131,4 @@ All optional. ReelPilot works without them.
 | `branding/` | Font for the watermark; put your `logo.png` here |
 | `src/` | The program (TypeScript, runs on Node.js 24) |
 | `.github/workflows/reelpilot.yml` | When it runs |
+| `vercel.json` | Vercel isn't used anymore; this only stops Vercel from trying to build this repo if you connected it earlier |
