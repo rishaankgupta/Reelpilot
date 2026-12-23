@@ -2,14 +2,14 @@
 
 **[➕ Add a reel](https://github.com/rishaankgupta/Reelpilot/issues/new?template=add-reel.yml)** · [⚙️ Settings](https://github.com/rishaankgupta/Reelpilot/edit/main/reelpilot.yml) · [▶️ Run now](https://github.com/rishaankgupta/Reelpilot/actions/workflows/reelpilot.yml)
 
-_Updated Wed 23 Dec 2026, 12:50 (Asia/Kolkata)_
+_Updated Thu 24 Dec 2026, 02:52 (Asia/Kolkata)_
 
 > [!WARNING]
 > - **Setup needed:** add your Instagram token as a secret named `INSTAGRAM_TOKEN` (repository Settings → Secrets and variables → Actions → New repository secret). See README step 2.
 
 ## Account
 
-**Instagram not connected yet** · 3 reels/day at 09:00, 12:00, 19:00 (auto) · next: a post is due now
+**Instagram not connected yet** · 3 reels/day at 09:00, 12:00, 19:00 (auto) · next: next posting time not reached; next at Thu 24 Dec, 09:00
 
 ## Up next
 
